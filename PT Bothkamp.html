@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Device Info Lengkap</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<h2>Informasi Device</h2>
+<div id="device"></div>
+
+<h2>Informasi IP & Lokasi</h2>
+<div id="ip"></div>
+
+<h2>Lokasi GPS (jika diizinkan)</h2>
+<div id="gps"></div>
+
+<script>
+// =====================
+// DEVICE INFO
+// =====================
+document.getElementById("device").innerHTML = `
+Browser: ${navigator.userAgent} <br>
+Platform: ${navigator.platform} <br>
+Bahasa: ${navigator.language} <br>
+Resolusi: ${screen.width} x ${screen.height}
+`;
+
+// =====================
+// IP & LOCATION (API)
+// =====================
+fetch("https://ipapi.co/json/")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("ip").innerHTML = `
+    IP: ${data.ip} <br>
+    Kota: ${data.city} <br>
+    Region: ${data.region} <br>
+    Negara: ${data.country_name} <br>
+    ISP: ${data.org}
+    `;
+});
+
+// =====================
+// GPS LOCATION
+// =====================
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            document.getElementById("gps").innerHTML = `
+            Latitude: ${position.coords.latitude} <br>
+            Longitude: ${position.coords.longitude}
+            `;
+        },
+        error => {
+            document.getElementById("gps").innerHTML =
+                "User tidak mengizinkan akses lokasi.";
+        }
+    );
+} else {
+    document.getElementById("gps").innerHTML =
+        "Geolocation tidak didukung browser.";
+}
+</script>
+
+</body>
+</html>
